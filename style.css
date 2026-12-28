@@ -469,6 +469,17 @@ h2, h3 { line-height: 1.35; }
 .fig-frame img { max-width: 100%; max-height: 250px; width: auto; height: auto; display: block; }
 .fig-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .fig-state { font-size: 12px; color: var(--muted); }
+.fig-labels {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #36535b;
+  background: #f7fafb;
+  border: 1px solid #e6eef0;
+  border-radius: 9px;
+  padding: 7px 9px;
+  word-break: break-word;
+}
+.fig-labels b { color: var(--primary); }
 .exp-section { margin-top: 26px; }
 .exp-section h3 { margin: 0 0 4px; font-size: 18px; }
 .exp-sub { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
