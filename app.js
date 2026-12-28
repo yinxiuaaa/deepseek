@@ -132,7 +132,7 @@
     app.innerHTML =
       '<section class="hero">' +
         '<div class="hero-text">' +
-          '<span class="eyebrow">动物学（水族）考试辅导 · 离线复习站</span>' +
+          '<span class="eyebrow">动物学（水产）考试辅导 · 离线复习站</span>' +
           '<h2>把这两本资料，变成能刷的题</h2>' +
           '<p>题库 ' + TOTAL + ' 道题 + 实验结构图 13 幅 + 实验基础问答 4 题。支持刷题、错题本、收藏、模拟组卷；学习进度保存在本机浏览器，断网也能用。</p>' +
           '<div class="hero-actions">' +
@@ -166,7 +166,7 @@
       '<section class="tips-card"><h3>备考提示</h3><ol>' +
         D.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
       '</ol><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-        '<span style="color:var(--muted);font-size:12.5px">资料来源：《动物学（水族）考试辅导题库整理》《26级动物学复习资料（含答案）》《动物学实验结构图对照复习资料（含答案）》</span>' +
+        '<span style="color:var(--muted);font-size:12.5px">资料来源：《动物学（水产）考试辅导题库整理》《26级动物学复习资料（含答案）》《动物学实验结构图对照复习资料（含答案）》</span>' +
         '<button class="btn btn-small" id="resetProgress">重置学习进度</button>' +
       '</div></section>';
 
