@@ -518,7 +518,8 @@
         '<li><span class="opt-letter">二</span>填空题 4 组 × 5 分 = 20 分</li>' +
         '<li><span class="opt-letter">三</span>单项选择题 15 题 × 2 分 = 30 分</li>' +
         '<li><span class="opt-letter">四</span>简答题 5 题 × 8 分 = 40 分</li>' +
-        '</ul><div class="q-actions"><button class="btn btn-primary" id="genMock">生成一套模拟卷</button></div></div>';
+        '</ul><p class="mock-note">交卷后：答错的选择题会自动加入错题本；名词解释、填空、简答由你自行选择是否加入。</p>' +
+        '<div class="q-actions"><button class="btn btn-primary" id="genMock">生成一套模拟卷</button></div></div>';
       app.querySelector('#genMock').addEventListener('click', function () { generateMock(); render(); });
       return;
     }
@@ -546,7 +547,7 @@
         }
       });
       html += '<div class="mock-result">选择题得分：' + (correctChoices * 2) + ' / 30 分' +
-        '<small>共 ' + correctChoices + ' / 15 题正确。非选择题已作答 ' + subjectAnswered + ' / ' + subjectTotal + ' 题，请对照参考答案自评。</small></div>';
+        '<small>共 ' + correctChoices + ' / 15 题正确。非选择题已作答 ' + subjectAnswered + ' / ' + subjectTotal + ' 题，请对照参考答案自评。<br>答错的选择题已自动加入错题本；名词解释、填空、简答可在下方自行选择加入。</small></div>';
     }
 
     m.sections.forEach(function (sec) {
@@ -564,6 +565,9 @@
             html += '<div class="mock-user-answer"><p class="answer-label">你的作答</p><p class="pre">' +
               (draft.trim() ? esc(draft) : '<span class="muted">（未作答）</span>') + '</p></div>';
             html += '<div class="answer-box"><p class="answer-label">参考答案</p><p class="pre">' + esc(it.answer) + '</p></div>';
+            const inWrong = !!store.wrong[it.id];
+            html += '<div class="mock-wrong-choice"><button class="btn btn-small ' + (inWrong ? 'btn-ok' : '') + '" data-mock-wrong="' + it.id + '">' +
+              (inWrong ? '✓ 已加入错题本（点击移除）' : '加入错题本') + '</button></div>';
           } else {
             html += '<textarea class="answer-input mock-text" data-mock-text="' + it.id + '" rows="' + rows + '" placeholder="' + ph + '">' + esc(draft) + '</textarea>';
           }
@@ -585,6 +589,9 @@
             html += '<div class="answer-box"><p><strong>答案：' + it.answer + '.</strong> ' +
               esc(it.options[it.answer.charCodeAt(0) - 65] || '') + '</p>' +
               '<p class="explain">解析：' + esc(it.explain) + '</p></div>';
+            if (chosen && chosen !== it.answer) {
+              html += '<p class="mock-wrong-note">已自动加入错题本</p>';
+            }
           }
         }
         html += '</div>';
@@ -604,8 +611,28 @@
     app.querySelectorAll('[data-mock-text]').forEach(function (ta) {
       ta.addEventListener('input', function () { m.drafts[ta.dataset.mockText] = ta.value; });
     });
+    app.querySelectorAll('[data-mock-wrong]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const wid = btn.dataset.mockWrong;
+        if (store.wrong[wid]) delete store.wrong[wid]; else store.wrong[wid] = true;
+        saveStore();
+        render();
+      });
+    });
     const submit = app.querySelector('#submitMock');
-    if (submit) submit.addEventListener('click', function () { m.submitted = true; render(); });
+    if (submit) submit.addEventListener('click', function () {
+      m.submitted = true;
+      m.sections.forEach(function (sec) {
+        if (sec.key === 'choice') {
+          sec.items.forEach(function (it) {
+            const chosen = m.answers[it.id];
+            if (chosen && chosen !== it.answer) store.wrong[it.id] = true;
+          });
+        }
+      });
+      saveStore();
+      render();
+    });
     app.querySelector('#newMock').addEventListener('click', function () { generateMock(); render(); });
   }
 
