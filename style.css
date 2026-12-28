@@ -500,3 +500,18 @@ h2, h3 { line-height: 1.35; }
   .page-head h2 { font-size: 21px; }
   .practice-card { padding: 16px; }
 }
+
+/* mock exam subjective inputs */
+.mock-q .mock-text { margin-top: 8px; }
+.mock-user-answer {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 11px;
+  margin-top: 8px;
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: #334155;
+}
+.mock-user-answer .answer-label { color: #475569; }
+.muted { color: var(--muted); }
