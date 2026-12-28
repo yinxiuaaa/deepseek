@@ -134,7 +134,7 @@
         '<div class="hero-text">' +
           '<span class="eyebrow">动物学（水族）考试辅导 · 离线复习站</span>' +
           '<h2>把这两本资料，变成能刷的题</h2>' +
-          '<p>题库整理 71 道题 + 实验结构图 13 幅 + 实验基础问答 4 题。支持顺序 / 随机刷题、错题本、收藏、模拟组卷；学习进度保存在本机浏览器，断网也能用。</p>' +
+          '<p>题库 ' + TOTAL + ' 道题 + 实验结构图 13 幅 + 实验基础问答 4 题。支持刷题、错题本、收藏、模拟组卷；学习进度保存在本机浏览器，断网也能用。</p>' +
           '<div class="hero-actions">' +
             '<button class="btn btn-light" data-go="practice">开始刷题</button>' +
             '<button class="btn btn-outline-light" data-go="bank">浏览题库</button>' +
@@ -156,7 +156,7 @@
       '</section>' +
 
       '<section class="mode-grid">' +
-        '<button class="mode-card" data-go="bank"><strong>📚 题库浏览</strong><span>名词解释 · 填空 · 单选 · 简答，共 71 道题，支持搜索和查看答案。</span><em>71 题</em></button>' +
+        '<button class="mode-card" data-go="bank"><strong>📚 题库浏览</strong><span>名词解释 · 填空 · 单选 · 简答，共 ' + TOTAL + ' 道题，支持搜索和查看答案。</span><em>' + TOTAL + ' 题</em></button>' +
         '<button class="mode-card" data-go="practice"><strong>✏️ 刷题模式</strong><span>单选自动判分；名解、填空、简答对照参考答案自评。支持错题重练。</span><em>自动记进度</em></button>' +
         '<button class="mode-card" data-go="mock"><strong>🧪 模拟考试</strong><span>按 100 分结构随机组卷：名解 5 + 填空 4 组 + 单选 15 + 简答 5。</span><em>100 分</em></button>' +
         '<button class="mode-card" data-go="lab"><strong>🔬 实验识图</strong><span>13 幅结构图：左侧无标注默写、右侧标注版对照，另有 4 道实验问答。</span><em>13 图 + 4 问</em></button>' +
@@ -166,7 +166,7 @@
       '<section class="tips-card"><h3>备考提示</h3><ol>' +
         D.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
       '</ol><div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">' +
-        '<span style="color:var(--muted);font-size:12.5px">资料来源：《动物学（水族）考试辅导题库整理》《动物学实验结构图对照版》</span>' +
+        '<span style="color:var(--muted);font-size:12.5px">资料来源：《动物学（水族）考试辅导题库整理》《26级动物学复习资料（含答案）》《动物学实验结构图对照复习资料（含答案）》</span>' +
         '<button class="btn btn-small" id="resetProgress">重置学习进度</button>' +
       '</div></section>';
 
@@ -294,7 +294,7 @@
     { key: 'fill', label: '填空题', desc: '共 11 组，写完对照参考答案自评', count: D.fills.length },
     { key: 'term', label: '名词解释', desc: '共 29 题，先回忆定义再看答案', count: D.terms.length },
     { key: 'short', label: '简答题', desc: '共 12 题，按要点作答对照参考答案', count: D.shorts.length },
-    { key: 'all', label: '全部随机', desc: '71 道题混合打乱，综合检验' },
+    { key: 'all', label: '全部随机', desc: '全部 ' + TOTAL + ' 道题混合打乱，综合检验' },
     { key: 'wrong', label: '错题重练', desc: '把错题本里的题再刷一遍' }
   ];
 
@@ -610,6 +610,7 @@
           '<div class="fig-actions"><button class="btn btn-small" data-fig-toggle="' + fig.id + '">' +
           (labeled ? '看未标注版' : '显示标注版') + '</button>' +
           '<span class="fig-state">' + (labeled ? '右侧标注版（答案对照）' : '左侧无标注版（默写练习）') + '</span></div>' +
+          (labeled && fig.labels ? '<div class="fig-labels"><b>文字答案：</b>' + esc(fig.labels) + '</div>' : '') +
           '</article>';
       }).join('') +
       '</div>' +
