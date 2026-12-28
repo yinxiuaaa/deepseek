@@ -497,6 +497,7 @@
     ui.mock = {
       submitted: false,
       answers: {},
+      drafts: {},
       sections: [
         { key: 'term', title: '一、名词解释（每小题 2 分，共 10 分）', items: pick(D.terms, 5) },
         { key: 'fill', title: '二、填空题（每组 5 分，共 20 分）', items: pick(D.fills, 4) },
@@ -532,28 +533,40 @@
 
     if (m.submitted) {
       let correctChoices = 0;
+      let subjectTotal = 0;
+      let subjectAnswered = 0;
       m.sections.forEach(function (sec) {
         if (sec.key === 'choice') {
           sec.items.forEach(function (it) { if (m.answers[it.id] === it.answer) correctChoices++; });
+        } else {
+          sec.items.forEach(function (it) {
+            subjectTotal++;
+            if ((m.drafts[it.id] || '').trim()) subjectAnswered++;
+          });
         }
       });
       html += '<div class="mock-result">选择题得分：' + (correctChoices * 2) + ' / 30 分' +
-        '<small>共 ' + correctChoices + ' / 15 题正确。名词解释、填空和简答题请对照参考答案自评。</small></div>';
+        '<small>共 ' + correctChoices + ' / 15 题正确。非选择题已作答 ' + subjectAnswered + ' / ' + subjectTotal + ' 题，请对照参考答案自评。</small></div>';
     }
 
     m.sections.forEach(function (sec) {
       html += '<h3 class="mock-section-title">' + sec.title + '</h3>';
       sec.items.forEach(function (it, i) {
         html += '<div class="mock-q">';
-        if (it.kind === 'term') {
-          html += '<p class="q-title">' + (i + 1) + '. ' + esc(it.term) + '（2 分）</p>';
-          if (m.submitted) html += '<div class="answer-box"><p class="answer-label">参考答案</p><p class="pre">' + esc(it.answer) + '</p></div>';
-        } else if (it.kind === 'fill') {
-          html += '<p class="q-title">' + (i + 1) + '. ' + esc(it.question) + '（5 分）</p>';
-          if (m.submitted) html += '<div class="answer-box"><p class="answer-label">参考答案</p><p class="pre">' + esc(it.answer) + '</p></div>';
-        } else if (it.kind === 'short') {
-          html += '<p class="q-title">' + (i + 1) + '. ' + esc(it.question) + '（8 分）</p>';
-          if (m.submitted) html += '<div class="answer-box"><p class="answer-label">参考答案</p><p class="pre">' + esc(it.answer) + '</p></div>';
+        if (it.kind === 'term' || it.kind === 'fill' || it.kind === 'short') {
+          const score = it.kind === 'term' ? 2 : (it.kind === 'fill' ? 5 : 8);
+          const qtitle = it.kind === 'term' ? esc(it.term) : esc(it.question);
+          const ph = it.kind === 'term' ? '写出名词解释…' : (it.kind === 'fill' ? '依次写出各空答案，用顿号或空格隔开…' : '写出答题要点…');
+          const rows = it.kind === 'short' ? 6 : 3;
+          const draft = m.drafts[it.id] || '';
+          html += '<p class="q-title">' + (i + 1) + '. ' + qtitle + '（' + score + ' 分）</p>';
+          if (m.submitted) {
+            html += '<div class="mock-user-answer"><p class="answer-label">你的作答</p><p class="pre">' +
+              (draft.trim() ? esc(draft) : '<span class="muted">（未作答）</span>') + '</p></div>';
+            html += '<div class="answer-box"><p class="answer-label">参考答案</p><p class="pre">' + esc(it.answer) + '</p></div>';
+          } else {
+            html += '<textarea class="answer-input mock-text" data-mock-text="' + it.id + '" rows="' + rows + '" placeholder="' + ph + '">' + esc(draft) + '</textarea>';
+          }
         } else {
           const chosen = m.answers[it.id];
           html += '<p class="q-title">' + (i + 1) + '. ' + esc(it.question) + '（2 分）</p><div class="mock-options">';
@@ -587,6 +600,9 @@
         m.answers[parts[0]] = parts[1];
         render();
       });
+    });
+    app.querySelectorAll('[data-mock-text]').forEach(function (ta) {
+      ta.addEventListener('input', function () { m.drafts[ta.dataset.mockText] = ta.value; });
     });
     const submit = app.querySelector('#submitMock');
     if (submit) submit.addEventListener('click', function () { m.submitted = true; render(); });
