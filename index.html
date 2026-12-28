@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>普通动物学 · 水族复习站</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">🐟</div>
+        <div>
+          <h1>普通动物学 · 水族复习站</h1>
+          <p>天津农学院 ·《动物学（水族）》题库 + 实验图库</p>
+        </div>
+      </div>
+      <nav class="top-nav" id="topNav">
+        <button class="nav-btn active" data-tab="home">首页</button>
+        <button class="nav-btn" data-tab="bank">题库</button>
+        <button class="nav-btn" data-tab="practice">刷题</button>
+        <button class="nav-btn" data-tab="mock">模拟考试</button>
+        <button class="nav-btn" data-tab="lab">实验识图</button>
+        <button class="nav-btn" data-tab="wrong">错题 / 收藏</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="app"></main>
+
+  <footer>
+    内容依据《动物学（水族）考试辅导题库整理》与《动物学实验结构图对照版》整理，仅供个人复习使用。<br>
+    学习进度保存在本机浏览器的 localStorage 中，不会上传。
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
